@@ -1,5 +1,3 @@
-using System.Numerics;
-
 namespace GraphiCS.Simulation;
 
 public class Grid<T>
@@ -46,8 +44,8 @@ public class Grid<T>
                 if (c < 0 || c >= Columns)
                     continue;
 
-                Vector2 distanceV = new(c - column, r - row);
-                if (distanceV.LengthSquared() > radius * radius)
+                int dr = r - row, dc = c - column;
+                if (dr * dr + dc * dc > radius * radius)
                     continue;
                 this[r, c] = value;
                 injected++;
