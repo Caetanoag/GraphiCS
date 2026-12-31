@@ -2,7 +2,7 @@ namespace GraphiCS.Simulation;
 
 public class Grid<T>
 {
-    private readonly T[,] _elements;
+    private readonly T[] _elements;
 
     public int Rows { get; }
     public int Columns { get; }
@@ -14,7 +14,7 @@ public class Grid<T>
 
         Rows = rows;
         Columns = columns;
-        _elements = new T[rows, columns];
+        _elements = new T[checked(rows * columns)];
     }
     private void VerifyBounds(int row, int column)
     {
@@ -26,8 +26,8 @@ public class Grid<T>
 
     public T this[int row, int column]
     {
-        get { VerifyBounds(row, column); return _elements[row, column]; }
-        set { VerifyBounds(row, column); _elements[row, column] = value; }
+        get { VerifyBounds(row, column); return _elements[row * Columns + column]; }
+        set { VerifyBounds(row, column); _elements[row * Columns + column] = value; }
     }
 
     public int FillCircle(int row, int column, int radius, T value)
