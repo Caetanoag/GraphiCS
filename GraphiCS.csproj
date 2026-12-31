@@ -1,11 +1,22 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
+    <OutputType>Library</OutputType>
     <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>GraphiCS</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+
+    <!-- Package metadata -->
+    <PackageId>GraphiCS</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Caetano Gonçalves</Authors>
+    <Description>A C# library for scientific computing,
+      numerical simulations and computer graphics.</Description>
+    <RepositoryUrl>https://github.com/Caetanoag/GraphiCS</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>graphics;simulation;numerics</PackageTags>
+
   </PropertyGroup>
 
 </Project>
