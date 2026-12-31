@@ -35,6 +35,7 @@ public class Grid<T>
         if (radius < 0)
             throw new ArgumentOutOfRangeException(nameof(radius));
         int injected = 0;
+        int r2 = radius * radius;
         for (int r = row - radius; r <= row + radius; r++)
         {
             if (r < 0 || r >= Rows)
@@ -45,7 +46,7 @@ public class Grid<T>
                     continue;
 
                 int dr = r - row, dc = c - column;
-                if (dr * dr + dc * dc > radius * radius)
+                if (dr * dr + dc * dc > r2)
                     continue;
                 this[r, c] = value;
                 injected++;
