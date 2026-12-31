@@ -32,7 +32,7 @@ public class Grid<T>
         set { VerifyBounds(row, column); _elements[row, column] = value; }
     }
 
-    public int Inject(int row, int column, int radius, T value)
+    public int FillCircle(int row, int column, int radius, T value)
     {
         if (radius < 0)
             throw new ArgumentOutOfRangeException(nameof(radius));
