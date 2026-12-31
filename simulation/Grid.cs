@@ -30,6 +30,11 @@ public class Grid<T>
         set { VerifyBounds(row, column); _elements[row * Columns + column] = value; }
     }
 
+    public int Fill(T value)
+    {
+        Array.Fill(_elements, value);
+        return _elements.Length;
+    }
     public int FillCircle(int row, int column, int radius, T value)
     {
         if (radius < 0)
