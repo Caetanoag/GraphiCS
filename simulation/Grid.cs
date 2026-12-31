@@ -1,3 +1,7 @@
+using System.Numerics;
+using System.Runtime.CompilerServices;
+using System.Security.Cryptography;
+
 namespace GraphiCS.Simulation;
 
 public class Grid<T>
@@ -28,5 +32,22 @@ public class Grid<T>
     {
         get { VerifyBounds(row, column); return _elements[row, column]; }
         set { VerifyBounds(row, column); _elements[row, column] = value; }
+    }
+
+    public int Inject(int row, int column, int radius, T value)
+    {
+        for (int r = row - radius; r <= row + radius; r++)
+        {
+            for (int c = column - radius; c <= column + radius; c++)
+            {
+                if (c < 0 || c >= Columns || r < 0 || r > Rows)
+                    continue;
+
+                Vector2 distanceV = new(c - column, r - row);
+                if (distanceV.LengthSquared() > radius * radius)
+                    continue;
+                this[r, c] = value;
+            }
+        }
     }
 }
