@@ -23,7 +23,11 @@ public class Grid<T>
         if (column < 0 || column >= Columns)
             throw new ArgumentOutOfRangeException(nameof(column), $"column must be in [0, {Columns - 1}]");
     }
-
+    public bool IsInBounds(int row, int column)
+    {
+        return row >= 0 && row < Rows &&
+           column >= 0 && column < Columns;
+    }
     public T this[int row, int column]
     {
         get { VerifyBounds(row, column); return _elements[row * Columns + column]; }
