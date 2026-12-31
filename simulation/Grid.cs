@@ -1,13 +1,13 @@
-using Microsoft.VisualBasic;
+namespace GraphiCS.Simulation;
 
-public class Matrix<T>
+public class Grid<T>
 {
     private readonly T[,] _elements;
 
     public int Rows { get; }
     public int Columns { get; }
 
-    public Matrix(int rows, int columns)
+    public Grid(int rows, int columns)
     {
         Rows = rows;
         Columns = columns;
