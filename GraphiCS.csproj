@@ -9,7 +9,7 @@
 
     <!-- Package metadata -->
     <PackageId>GraphiCS</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Authors>Caetano Gonçalves</Authors>
     <Description>A C# library for scientific computing,
       numerical simulations and computer graphics.</Description>
