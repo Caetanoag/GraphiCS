@@ -36,6 +36,7 @@ public class Grid<T>
 
     public int Inject(int row, int column, int radius, T value)
     {
+        int injected = 0;
         for (int r = row - radius; r <= row + radius; r++)
         {
             for (int c = column - radius; c <= column + radius; c++)
@@ -47,7 +48,9 @@ public class Grid<T>
                 if (distanceV.LengthSquared() > radius * radius)
                     continue;
                 this[r, c] = value;
+                injected++;
             }
         }
+        return injected;
     }
 }
