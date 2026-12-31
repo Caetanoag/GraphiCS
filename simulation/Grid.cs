@@ -1,6 +1,4 @@
 using System.Numerics;
-using System.Runtime.CompilerServices;
-using System.Security.Cryptography;
 
 namespace GraphiCS.Simulation;
 
@@ -36,12 +34,16 @@ public class Grid<T>
 
     public int Inject(int row, int column, int radius, T value)
     {
+        if (radius < 0)
+            throw new ArgumentOutOfRangeException(nameof(radius));
         int injected = 0;
         for (int r = row - radius; r <= row + radius; r++)
         {
+            if (r < 0 || r >= Rows)
+                continue;
             for (int c = column - radius; c <= column + radius; c++)
             {
-                if (c < 0 || c >= Columns || r < 0 || r > Rows)
+                if (c < 0 || c >= Columns)
                     continue;
 
                 Vector2 distanceV = new(c - column, r - row);
